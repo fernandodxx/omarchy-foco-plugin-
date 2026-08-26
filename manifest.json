@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "foco.clock",
+  "name": "Foco Pomodoro",
+  "version": "1.0.0",
+  "author": "Fernandodxx",
+  "license": "MIT",
+  "description": "Timer Pomodoro na barra",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Foco",
+    "category": "Productivity",
+    "allowMultiple": false,
+    "defaultSection": "center"
+  }
+}
