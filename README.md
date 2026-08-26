@@ -1,84 +1,80 @@
-# 🍅 Foco — Pomodoro para Omarchy
+# 🍅 Foco — Pomodoro for Omarchy
 
-Um widget de barra e painel para sessões de foco no estilo Pomodoro, inspirado no
-Focus Mode do ChromeOS. Escolha a duração da sessão, ative o Não Perturbe e
-acompanhe o tempo com um anel de progresso minimalista que segue o tema ativo
-do seu Omarchy.
+A bar widget and panel for focus sessions in the Pomodoro style, inspired by
+ChromeOS Focus Mode. Choose the session length, enable Do Not Disturb, and
+track time with a minimalist circular progress ring that follows your active
+Omarchy theme.
 
 <img width="261" height="24" alt="screenshot-2026-08-26_12-11-35" src="https://github.com/user-attachments/assets/02df2c25-8e1b-4846-b06f-8ced232a4a79" />
 <br>
 <img width="303" height="366" alt="screenshot-2026-08-26_12-11-07" src="https://github.com/user-attachments/assets/806e38df-6470-43de-9913-e28a98d250b7" />
 
+## Features
 
+- **Customizable duration**: enter any time (1–180 min) or use the quick
+ shortcuts for 15 / 25 / 30 min
+- **Configurable break interval**: set how many minutes of rest come after the
+ focus session
+- **Integrated Do Not Disturb**: automatically turns the system DND on and off
+ at the start and end of the session
+- **Notification + sound when finished**: a desktop alert and sound play at the
+ end of each phase (focus → break, break → end of session)
+- **Circular progress ring** showing remaining time directly in the bar and the
+ panel
+- **Neutral, theme-integrated look**: uses Omarchy color tokens
+ (`Color.popups.*`, `Color.accent`) instead of fixed colors, so it adapts to
+ any installed theme
 
-## Funcionalidades
-
-- **Duração personalizável**: digite qualquer tempo (1–180 min) ou use os
-  atalhos rápidos de 15 / 25 / 30 min
-- **Intervalo configurável**: defina quantos minutos de pausa vêm depois da
-  sessão de foco
-- **Não Perturbe integrado**: ativa e desativa o DND do sistema
-  automaticamente no início e no fim da sessão
-- **Notificação + som ao terminar**: um aviso de desktop e um som tocam ao
-  fim de cada fase (foco → pausa, pausa → fim da sessão)
-- **Anel de progresso circular** mostrando o tempo restante, direto na barra
-  e no painel
-- **Visual neutro e integrado ao tema**: usa os tokens de cor do Omarchy
-  (`Color.popups.*`, `Color.accent`) em vez de cores fixas, então se adapta a
-  qualquer tema instalado
-
-## Instalação
+## Installation
 
 ```bash
 omarchy plugin add https://github.com/SEU-USUARIO/omarchy-foco-plugin
 ```
 
-Depois, habilite o widget na barra:
+Then enable the widget in the bar:
 
 ```bash
 omarchy plugin enable foco.clock
 omarchy bar plugin add foco.clock
 ```
 
-## Como usar
+## How to use
 
-1. Clique no ícone 🍅 na barra
-2. Escolha a duração da sessão (chips rápidos ou o campo de tempo
-   personalizado)
-3. Defina o tempo do intervalo, se quiser algo diferente de 5 min
-4. Ative "Não perturbe durante a sessão" se desejar
-5. Clique em **Iniciar**
+1. Click the 🍅 icon in the bar
+2. Choose the session duration (quick chips or the custom time field)
+3. Set the break time if you want something other than 5 minutes
+4. Enable "Do not disturb during the session" if desired
+5. Click **Start**
 
-Durante a sessão, clique no anel pra pausar/retomar, ou em "Encerrar sessão"
-pra parar antes do tempo.
+During the session, click the ring to pause/resume, or choose "End session"
+to stop early.
 
-## Requisitos
+## Requirements
 
-- Omarchy Quattro (arquitetura de plugins com `manifest.json`)
-- `notify-send` (notificações de desktop — já vem com a maioria das
-  instalações do Omarchy)
-- `paplay` (som de aviso — PipeWire/PulseAudio, padrão no Omarchy) e o pacote
-  `sound-theme-freedesktop` para o som padrão usado
-  (`/usr/share/sounds/freedesktop/stereo/complete.oga`). Se o som não tocar,
-  troque o caminho em `BarWidget.qml` (função `playSound`) por qualquer
-  arquivo `.oga`/`.ogg` disponível em `/usr/share/sounds/`.
+- Omarchy Quattro (plugin architecture with `manifest.json`)
+- `notify-send` (desktop notifications — included in most Omarchy setups)
+- `paplay` (alert sound — PipeWire/PulseAudio, default in Omarchy) and the
+ `sound-theme-freedesktop` package for the default sound used
+ (`/usr/share/sounds/freedesktop/stereo/complete.oga`). If the sound does not
+ play, replace the path in `BarWidget.qml` (the `playSound` function) with any
+ available `.oga`/`.ogg` file in `/usr/share/sounds/`.
 
-## Remoção
+## Removal
 
 ```bash
 omarchy bar plugin remove foco.clock
 omarchy plugin remove foco.clock
 ```
 
-## Estrutura do plugin
+## Plugin structure
 
 ```
 foco.clock/
-├── manifest.json     # metadados e pontos de entrada do plugin
-├── BarWidget.qml      # ícone/tempo na barra + lógica do timer
-└── Panel.qml          # painel: tela de configuração e tela do timer
+├── manifest.json     # plugin metadata and entry points
+├── BarWidget.qml      # bar icon/time + timer logic
+└── Panel.qml          # panel: settings screen and timer screen
 ```
 
-## Licença
+## License
 
-MIT — veja [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
